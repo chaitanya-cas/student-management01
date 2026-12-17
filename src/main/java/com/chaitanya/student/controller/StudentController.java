@@ -20,8 +20,7 @@ public class StudentController {
 
     @GetMapping("/health")
     public String health() {
-
-        return "Application is Running Successfully!";
+        return "Student Management Application is Healthy - Version 2";
     }
     
     @GetMapping("/students/count")
