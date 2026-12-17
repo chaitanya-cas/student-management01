@@ -23,4 +23,10 @@ public class StudentController {
 
         return "Application is Running Successfully!";
     }
+    
+    @GetMapping("/students/count")
+    public String getStudentCount() {
+
+        return "Total Students: 3";
+    }
 }
