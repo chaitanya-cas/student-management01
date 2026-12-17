@@ -6,11 +6,11 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class StudentController {
 
-    @GetMapping("/")
-    public String home() {
+	@GetMapping("/")
+	public String home() {
 
-        return "Student Management Application Started Successfully!";
-    }
+	    return "Welcome to Student Management CI/CD Project - Version 2";
+	}
 
     @GetMapping("/students")
     public String getStudents() {
