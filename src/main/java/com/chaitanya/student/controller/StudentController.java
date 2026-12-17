@@ -1,31 +1,45 @@
 package com.chaitanya.student.controller;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
+import java.util.List;
+
+import org.springframework.web.bind.annotation.*;
+
+import com.chaitanya.student.entity.Student;
+import com.chaitanya.student.repository.StudentRepository;
 
 @RestController
+@RequestMapping("/students")
 public class StudentController {
 
-	@GetMapping("/")
-	public String home() {
+    private final StudentRepository studentRepository;
 
-	    return "Welcome to Student Management CI/CD Project - Version 2";
-	}
-
-    @GetMapping("/students")
-    public String getStudents() {
-
-        return "Student List: Chaitanya, Rahul, Amit";
+    public StudentController(StudentRepository studentRepository) {
+        this.studentRepository = studentRepository;
     }
 
-    @GetMapping("/health")
-    public String health() {
-        return "Student Management Application is Healthy - Version 2";
+    // Insert student
+    @PostMapping
+    public Student addStudent(@RequestBody Student student) {
+        return studentRepository.save(student);
     }
-    
-    @GetMapping("/students/count")
-    public String getStudentCount() {
 
-        return "Total Students: 3";
+    // Get all students
+    @GetMapping
+    public List<Student> getAllStudents() {
+        return studentRepository.findAll();
+    }
+
+    // Get student by ID
+    @GetMapping("/{id}")
+    public Student getStudentById(@PathVariable Long id) {
+        return studentRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Student not found"));
+    }
+
+    // Delete student
+    @DeleteMapping("/{id}")
+    public String deleteStudent(@PathVariable Long id) {
+        studentRepository.deleteById(id);
+        return "Student deleted successfully";
     }
 }
