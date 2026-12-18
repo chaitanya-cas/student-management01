@@ -1,4 +1,3 @@
-
 pipeline {
 
     agent any
@@ -85,6 +84,7 @@ pipeline {
 
             emailext(
                 subject: "SUCCESS: ${env.JOB_NAME} - Build #${env.BUILD_NUMBER}",
+
                 body: """
                     <h2>Build Successful!</h2>
                     <p>Project: ${env.JOB_NAME}</p>
@@ -92,6 +92,8 @@ pipeline {
                     <p>Status: SUCCESS</p>
                     <p>Student Management CI/CD completed successfully.</p>
                 """,
+
+                from: 'chaitanyasakrate@gmail.com',
                 to: 'chaitanyasakrate@gmail.com'
             )
         }
@@ -101,6 +103,7 @@ pipeline {
 
             emailext(
                 subject: "FAILED: ${env.JOB_NAME} - Build #${env.BUILD_NUMBER}",
+
                 body: """
                     <h2>Build Failed!</h2>
                     <p>Project: ${env.JOB_NAME}</p>
@@ -108,6 +111,8 @@ pipeline {
                     <p>Status: FAILURE</p>
                     <p>Please check Jenkins Console Output.</p>
                 """,
+
+                from: 'chaitanyasakrate@gmail.com',
                 to: 'chaitanyasakrate@gmail.com'
             )
         }
