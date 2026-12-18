@@ -63,6 +63,16 @@ pipeline {
                 '''
             }
         }
+        // Stage 7: Docker Cleanup
+		stage('Docker Cleanup') {
+    		steps {
+        		echo 'Removing Unused Docker Images'
+
+       	 		bat '''
+            		docker image prune -f
+        		'''
+   		 	}
+		}
     }
 
     // Post-build actions
