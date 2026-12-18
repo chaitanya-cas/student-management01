@@ -54,15 +54,15 @@ pipeline {
 
         // Stage 6: Deploy
         stage('Deploy') {
-            steps {
-                echo 'Deploying Versioned Application'
+    		steps {
+      		  echo 'Deploying Versioned Docker Image'
 
-                bat '''
-                    docker compose up -d --build
-                '''
-            }
-        }
-    }
+       		  bat '''
+           			 set "IMAGE_TAG=v%BUILD_NUMBER%"
+           		 docker compose up -d
+      		  '''
+  		  }
+		}
 
     // Post-build actions
     post {

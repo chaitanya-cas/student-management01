@@ -25,7 +25,7 @@ services:
       start_period: 30s
 
   app:
-    build: .
+    image: student-management:${IMAGE_TAG:-latest}
     container_name: student-app
 
     ports:
