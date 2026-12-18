@@ -1,3 +1,4 @@
+
 pipeline {
 
     agent any
@@ -63,16 +64,17 @@ pipeline {
                 '''
             }
         }
-        // Stage 7: Docker Cleanup
-		stage('Docker Cleanup') {
-    		steps {
-        		echo 'Removing Unused Docker Images'
 
-       	 		bat '''
-            		docker image prune -f
-        		'''
-   		 	}
-		}
+        // Stage 7: Docker Cleanup
+        stage('Docker Cleanup') {
+            steps {
+                echo 'Removing Unused Docker Images'
+
+                bat '''
+                    docker image prune -f
+                '''
+            }
+        }
     }
 
     // Post-build actions
@@ -80,10 +82,34 @@ pipeline {
 
         success {
             echo 'CI/CD Pipeline Completed Successfully!'
+
+            emailext(
+                subject: "SUCCESS: ${env.JOB_NAME} - Build #${env.BUILD_NUMBER}",
+                body: """
+                    <h2>Build Successful!</h2>
+                    <p>Project: ${env.JOB_NAME}</p>
+                    <p>Build Number: ${env.BUILD_NUMBER}</p>
+                    <p>Status: SUCCESS</p>
+                    <p>Student Management CI/CD completed successfully.</p>
+                """,
+                to: 'chaitanyasakrate@gmail.com'
+            )
         }
 
         failure {
             echo 'CI/CD Pipeline Failed!'
+
+            emailext(
+                subject: "FAILED: ${env.JOB_NAME} - Build #${env.BUILD_NUMBER}",
+                body: """
+                    <h2>Build Failed!</h2>
+                    <p>Project: ${env.JOB_NAME}</p>
+                    <p>Build Number: ${env.BUILD_NUMBER}</p>
+                    <p>Status: FAILURE</p>
+                    <p>Please check Jenkins Console Output.</p>
+                """,
+                to: 'chaitanyasakrate@gmail.com'
+            )
         }
 
         always {
