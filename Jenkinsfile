@@ -9,6 +9,7 @@ pipeline {
 
     stages {
 
+        // Stage 1: Checkout
         stage('Checkout') {
             steps {
                 echo 'Checking out source code'
@@ -16,6 +17,7 @@ pipeline {
             }
         }
 
+        // Stage 2: Build
         stage('Build') {
             steps {
                 echo 'Compiling Spring Boot Application'
@@ -23,6 +25,7 @@ pipeline {
             }
         }
 
+        // Stage 3: Test
         stage('Test') {
             steps {
                 echo 'Running JUnit Test Cases'
@@ -30,6 +33,7 @@ pipeline {
             }
         }
 
+        // Stage 4: Package
         stage('Package') {
             steps {
                 echo 'Packaging Spring Boot Application'
@@ -37,22 +41,32 @@ pipeline {
             }
         }
 
+        // Stage 5: Docker Build
         stage('Docker Build') {
             steps {
-                echo 'Building Docker Image'
-                bat 'docker build -t student-management:v1 .'
+                echo 'Building Versioned Docker Image'
+
+                bat '''
+                    docker build -t student-management:v%BUILD_NUMBER% .
+                '''
             }
         }
 
+        // Stage 6: Deploy
         stage('Deploy') {
             steps {
-                echo 'Deploying Application'
-                bat 'docker compose up -d --build'
+                echo 'Deploying Versioned Application'
+
+                bat '''
+                    docker compose up -d --build
+                '''
             }
         }
     }
 
+    // Post-build actions
     post {
+
         success {
             echo 'CI/CD Pipeline Completed Successfully!'
         }
