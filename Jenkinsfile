@@ -11,22 +11,29 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                echo 'Checking out source code from GitHub'
+                echo 'Checking out source code'
                 checkout scm
             }
         }
 
-        stage('Maven Build') {
+        stage('Build') {
             steps {
-                echo 'Building Spring Boot Application'
-                bat 'mvn clean package -DskipTests'
+                echo 'Compiling Spring Boot Application'
+                bat 'mvn clean compile'
             }
         }
 
-        stage('Run Tests') {
+        stage('Test') {
             steps {
-                echo 'Running Unit Tests'
+                echo 'Running JUnit Test Cases'
                 bat 'mvn test'
+            }
+        }
+
+        stage('Package') {
+            steps {
+                echo 'Packaging Spring Boot Application'
+                bat 'mvn package -DskipTests'
             }
         }
 
@@ -39,7 +46,7 @@ pipeline {
 
         stage('Deploy') {
             steps {
-                echo 'Deploying Student Management Application'
+                echo 'Deploying Application'
                 bat 'docker compose up -d --build'
             }
         }
@@ -52,6 +59,10 @@ pipeline {
 
         failure {
             echo 'CI/CD Pipeline Failed!'
+        }
+
+        always {
+            echo 'Pipeline Execution Finished'
         }
     }
 }
